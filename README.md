@@ -51,4 +51,4 @@ AviUtl2 のタイムラインで、エレベーターの呼び出し、乗車、
 
 ## ライセンス
 
-GPL-3.0-only で配布します。 [ライセンス](LICENSE) · [ライブラリと共通基盤の出典](THIRD_PARTY_NOTICES.md)
+GPL-3.0-only で配布します。 [ライセンス](LICENSE) · [ライブラリと共通基盤の出典](COMPONENT_NOTICES.md)

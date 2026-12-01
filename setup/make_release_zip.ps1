@@ -95,8 +95,7 @@ try {
         'README.md' = Join-Path $projectDir 'README.md'
         'docs/preview.png' = Join-Path $projectDir 'docs\preview.png'
         'LICENSE' = Join-Path $projectDir 'LICENSE'
-        'THIRD_PARTY_NOTICES.md' = Join-Path $projectDir 'THIRD_PARTY_NOTICES.md'
-        'ThirdParty/LICENSE.AviUtl2-SDK.txt' = Join-Path $projectDir 'ThirdParty\LICENSE.AviUtl2-SDK.txt'
+        'COMPONENT_NOTICES.md' = Join-Path $projectDir 'COMPONENT_NOTICES.md'
     }
     # README の相対リンクを展開先でも使えるように、画像とライセンスを同じ配置で梱包する。
     foreach ($file in $packageFiles.Values) {
