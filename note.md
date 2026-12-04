@@ -2,7 +2,7 @@
 
 ## プロジェクトの前提
 
-- Delphi プロジェクト名は「SYNC_Elevator」、AviUtl2 のグループ名は「SYNC」、プラグイン名は「エレベーター演出」。本番は SYNC_Elevator.dproj と SYNC_Elevator.auf2 の1本。
+- Delphi プロジェクト名は「SYNC_Elevator」、AviUtl2 のグループ名は「SYNC」、プラグイン名は「エレベーター」。本番は SYNC_Elevator.dproj と SYNC_Elevator.auf2 の1本。
 - 制作仕様の原文は [docs/SPECIFICATION.md](docs/SPECIFICATION.md)。利用方法は [README.md](README.md)。
 - SYNC_WeatherFX のプロジェクト構成、リソース、DLL 境界、登録処理、ライセンスを継承した。SDK の映像・音声 ABI と Direct2D の図形・数字描画は SYNC_Clock、画像を渡して標準描画につなぐメディア登録は SYNC_PianoRoll の2D処理を参照した。
 - setup の配布バッチとカタログは SYNC_WeatherFX の構成を参考にし、SYNC_Elevator 専用に設定している。
@@ -143,6 +143,12 @@ try {
 - 「到着して開く」と「移動のみ」は外側で初期階から自分の階、かご側で自分の階から目的階へ移動する。「閉じて出発」は全開で始まり、自分の階で閉扉してから目的階へ向かう。「開閉のみ」は自分の階で開閉する。
 - 動作パターンを増やすときは Elevator_Settings の TElevatorMotion と選択肢、Elevator_Timeline の MakeSchedule を更新する。映像と効果音は共通の時刻を使い、省略する扉の動作は0秒とする。「従来どおり」の外側だけ往路と閉扉後の移動の2区間を使う。
 - Win64 Debug／Release は各4,033件の単体検査に合格した。「従来どおり」の525フレームのハッシュは両構成と変更前で一致した。出力は Win64/MotionSelector/Debug と Win64/MotionSelector/Release。起動中の AviUtl2 v2.1.17 のため、標準配置先への反映と実機表示の確認は保留。
+
+## 2026-12-04 v1.0.1
+
+- SYNC_Elevator の登録名を「エレベーター」に変更した。「エレベーター演出」は SYNC_ElevatorFX の登録名として使う。
+- カタログと本体情報を v1.0.1 に更新し、同梱サンプルのエフェクト名を揃えた。v1.0.0 で保存した AUP2 の移行手順は README に記載した。
+
 
 ## AviUtl2カタログ登録時の共通ルール
 

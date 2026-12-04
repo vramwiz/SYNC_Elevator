@@ -2,7 +2,7 @@
 
 // Copyright (c) 2026 VRAMの魔術師
 // SPDX-License-Identifier: GPL-3.0-only
-// エレベーター演出のメディア登録、映像・音声の出力、描画資源の寿命を管理する。
+// エレベーターのメディア登録、映像・音声の出力、描画資源の寿命を管理する。
 
 interface
 
@@ -112,7 +112,7 @@ begin
   if not TableInitialized then
   begin
     SetupPluginTable(FILTER_FLAG_VIDEO or FILTER_FLAG_AUDIO or FILTER_FLAG_INPUT or
-      FILTER_FLAG_USERDATA, 'エレベーター演出', 'SYNC', 'エレベーター演出 / SYNC_Elevator v0.1.0',
+      FILTER_FLAG_USERDATA, 'エレベーター', 'SYNC', 'エレベーター / SYNC_Elevator v1.0.1',
       ElevatorVideo, ElevatorAudio);
     RegisterElevatorParameters;
     GetPluginTable^.Func_Create := CreateElevator;

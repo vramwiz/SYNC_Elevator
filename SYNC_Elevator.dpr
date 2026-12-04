@@ -3,7 +3,7 @@
 // Copyright (c) 2026 VRAMの魔術師
 // SPDX-License-Identifier: GPL-3.0-only
 
-// エレベーター演出の AviUtl2 DLL 境界。登録と終了の入口を公開する。
+// エレベーターの AviUtl2 DLL 境界。登録と終了の入口を公開する。
 // Delphi 例外は C コールバックの外へ漏らさない。
 
 {$ALIGN 8}

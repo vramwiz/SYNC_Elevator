@@ -85,7 +85,7 @@ end;
 function ReadItem(Handle: OBJECT_HANDLE; Effect, Name: PWideChar): PAnsiChar; cdecl;
 begin
   Result := nil;
-  if (Handle <> @Obj) or (string(Effect) <> 'エレベーター演出:1') then Exit;
+  if (Handle <> @Obj) or (string(Effect) <> 'エレベーター:1') then Exit;
   if string(Name) = 'プリセット場面' then Result := PAnsiChar(PresetValues[0]);
   if string(Name) = 'プリセット年代' then Result := PAnsiChar(PresetValues[1]);
   if string(Name) = 'プリセット種類' then Result := PAnsiChar(PresetValues[2]);
@@ -99,7 +99,7 @@ var
   Color: Integer;
 begin
   Result := False;
-  if (Handle <> @Obj) or (string(Effect) <> 'エレベーター演出:1') then Exit;
+  if (Handle <> @Obj) or (string(Effect) <> 'エレベーター:1') then Exit;
   Field := FindItem(Name);
   Text := string(UTF8String(Value));
   if string(Field^.ItemType) = 'select' then
@@ -130,7 +130,7 @@ begin
   PresetValues[2] := UTF8String(string(KIND_NAMES[K]));
   Button := FindItem('設定を反映');
   Writes := 0;
-  Button^.Callback2(@Edit, @Obj, 'エレベーター演出:1', Button^.Name);
+  Button^.Callback2(@Edit, @Obj, 'エレベーター:1', Button^.Name);
   Require(Writes = 11, 'preset writes');
   Require(PFILTER_ITEM_SELECT(FindItem('場面'))^.Value = Ord(A), 'preset scene');
   Require(PFILTER_ITEM_SELECT(FindItem('年代'))^.Value = Ord(E), 'preset era');
@@ -1551,8 +1551,9 @@ begin
     Require(Assigned(Required) and Assigned(Initialize) and Assigned(Uninitialize) and Assigned(GetTable), 'exports');
     Require((Initialize(Required() - 1) = 0) and (Initialize(Required()) = 1), 'version gate');
     Table := GetTable();
-    Require((Table <> nil) and (string(Table^.Name) = 'エレベーター演出') and
+    Require((Table <> nil) and (string(Table^.Name) = 'エレベーター') and
       (string(Table^.Label_) = 'SYNC'), 'registered name and group');
+    Require(Pos('SYNC_Elevator v1.0.1', string(Table^.Information)) > 0, 'registered version');
     Require(Table^.Flag = (FILTER_FLAG_INPUT or FILTER_FLAG_VIDEO or FILTER_FLAG_AUDIO or FILTER_FLAG_USERDATA), 'media flags');
     Scene.Width := 480;
     Scene.Height := 360;

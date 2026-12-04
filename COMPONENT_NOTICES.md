@@ -1,6 +1,6 @@
 # ライセンスと共通基盤の由来
 
-エレベーター演出（SYNC_Elevator） © 2026 VRAMの魔術師
+エレベーター（SYNC_Elevator） © 2026 VRAMの魔術師
 
 本体コードは GNU General Public License v3.0（GPL-3.0-only）です。全文は [LICENSE](LICENSE) にあります。
 
